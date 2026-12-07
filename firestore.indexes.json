@@ -1,0 +1,25 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "bloodRequests",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {"fieldPath": "donor", "order": "ASCENDING"},
+        {"fieldPath": "status", "order": "ASCENDING"},
+        {"fieldPath": "neededBy", "order": "ASCENDING"}
+      ]
+    },
+    {
+      "collectionGroup": "bloodRequests",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {"fieldPath": "bloodGroup", "order": "ASCENDING"},
+        {"fieldPath": "donor", "order": "ASCENDING"},
+        {"fieldPath": "status", "order": "ASCENDING"},
+        {"fieldPath": "urgency", "order": "ASCENDING"},
+        {"fieldPath": "neededBy", "order": "ASCENDING"}
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

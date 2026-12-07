@@ -1,0 +1,270 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function text(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+    function validPrivate(p) {
+      return p.keys().hasOnly(['kind','name','city','address','bloodGroup','role',
+          'point','listed','organizationName','phone','consentAt','updatedAt','savedIds',
+          'showName','showBloodGroup','showPhone','showPhoto','photo','donationCount','availability','availableUntil'])
+        && text(p.name, 2, 100) && text(p.city, 2, 80) && text(p.address, 0, 240)
+        && p.point is latlng && text(p.phone, 10, 16) && p.phone.matches('^[+]?[0-9]{10,15}$')
+        && p.showName is bool && p.showBloodGroup is bool && p.showPhone is bool && p.showPhoto is bool
+        && text(p.photo, 0, 145000)
+        && (p.donationCount == null || (p.role == 'donor' && p.donationCount is int
+            && p.donationCount >= 0 && p.donationCount <= 9999))
+        && validAvailability(p) && p.listed is bool && p.updatedAt == request.time
+        && p.savedIds is list && p.savedIds.size() <= 40
+        && ((p.kind == 'individual'
+          && p.bloodGroup in ['A+','A-','B+','B-','AB+','AB-','O+','O-']
+          && p.role in ['donor','recipient','undecided'] && (!p.listed || p.role != 'undecided')
+          && p.organizationName == '')
+          || (p.kind in ['hospital','ngo'] && p.role == 'undecided' && p.bloodGroup == 'unknown'
+          && text(p.organizationName, 2, 140)));
+    }
+    function validAvailability(p) {
+      let availability = p.get('availability', 'unavailable');
+      let until = p.get('availableUntil', null);
+      return (availability == 'unavailable' && until == null)
+        || (p.role == 'donor' && until is timestamp
+          && ((availability == 'today' && until <= request.time + duration.value(25, 'h'))
+            || (availability == 'week' && until <= request.time + duration.value(8, 'd'))));
+    }
+    function publicLocation(d, p) {
+      return (p.point == null && d.latitude == null && d.longitude == null)
+        || (p.point is latlng && (
+          (p.kind == 'individual' && d.latitude is int && d.longitude is int
+            && d.latitude >= -9000 && d.latitude <= 9000 && d.longitude >= -18000 && d.longitude <= 18000)
+          || (p.kind in ['hospital','ngo'] && d.latitude is number && d.longitude is number
+            && d.latitude >= -90 && d.latitude <= 90 && d.longitude >= -180 && d.longitude <= 180)));
+    }
+    function matchesListing(d, p) {
+      return d.keys().hasOnly(['name','city','kind','bloodGroup','address','phone','latitude','longitude',
+            'photo','donationCount','availability','availableUntil'])
+        && p.listed == true && d.city == p.city && publicLocation(d, p)
+        && d.bloodGroup == (p.get('showBloodGroup', true) ? p.bloodGroup : 'unknown')
+        && d.phone == (p.get('showPhone', p.kind != 'individual') ? p.phone : '')
+        && d.get('photo', '') == (p.get('showPhoto', false) ? p.get('photo', '') : '')
+        && d.get('donationCount', null) == p.get('donationCount', null)
+        && d.get('availability', 'unavailable') == p.get('availability', 'unavailable')
+        && d.get('availableUntil', null) == p.get('availableUntil', null)
+        && ((p.kind == 'individual' && d.kind == p.role && d.kind in ['donor','recipient']
+          && d.name == (p.get('showName', true) ? p.name : 'BloodBridge ' + p.role) && d.address == '')
+          || (p.kind in ['hospital','ngo'] && d.kind == p.kind
+          && d.name == p.organizationName && d.address == p.address));
+    }
+    function consistentListing(uid, p) {
+      return (!p.listed && !existsAfter(/databases/$(database)/documents/publicDirectory/$(uid)))
+        || (p.listed && matchesListing(getAfter(/databases/$(database)/documents/publicDirectory/$(uid)).data, p));
+    }
+    match /privateProfiles/{uid} {
+      allow get: if owns(uid);
+      allow delete: if owns(uid) && !existsAfter(/databases/$(database)/documents/publicDirectory/$(uid));
+      allow create: if owns(uid) && validPrivate(request.resource.data)
+        && request.resource.data.consentAt == request.time && request.resource.data.savedIds.size() == 0
+        && consistentListing(uid, request.resource.data);
+      allow update: if owns(uid) && (
+        (validPrivate(request.resource.data) && request.resource.data.kind == resource.data.kind
+          && request.resource.data.consentAt == resource.data.consentAt && consistentListing(uid, request.resource.data))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['updatedAt','savedIds'])
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.savedIds is list && request.resource.data.savedIds.size() <= 40));
+    }
+    match /publicDirectory/{uid} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 100;
+      allow create, update: if owns(uid) && matchesListing(request.resource.data,
+        getAfter(/databases/$(database)/documents/privateProfiles/$(uid)).data);
+      allow delete: if owns(uid);
+    }
+    match /organizationApplications/{uid} {
+      allow get, delete: if owns(uid);
+    }
+    function canReadRequest(d) {
+      return request.auth != null && (owns(d.author) || owns(d.donor)
+        || (d.donor == '' && d.status == 'open'));
+    }
+    function validRequesterName(d) {
+      let name = d.get('requesterName', '');
+      let profile = get(/databases/$(database)/documents/privateProfiles/$(d.author)).data;
+      return name == '' || (text(name, 2, 140)
+        && name == (profile.kind == 'individual' ? profile.name : profile.organizationName));
+    }
+    function validRequest(d) {
+      return d.keys().hasOnly(['author','donor','status','urgency','component','bloodGroup',
+        'units','hospital','city','neededBy','contact','createdAt','requesterName','hospitalPoint'])
+        && owns(d.author) && exists(/databases/$(database)/documents/privateProfiles/$(d.author))
+        && validRequesterName(d)
+        && (!('hospitalPoint' in d) || d.hospitalPoint is latlng)
+        && d.status == 'open' && d.urgency in ['emergency','normal']
+        && d.component in ['blood','platelets']
+        && d.bloodGroup in ['A+','A-','B+','B-','AB+','AB-','O+','O-']
+        && d.units is int && d.units >= 1 && d.units <= 100
+        && text(d.hospital, 2, 120) && text(d.city, 2, 80)
+        && d.createdAt == request.time && d.neededBy is timestamp
+        && d.neededBy >= request.time && d.neededBy <= request.time + duration.value(32, 'd')
+        && (d.contact == '' || (text(d.contact, 10, 16) && d.contact.matches('^[+]?[0-9]{10,15}$')))
+        && (d.donor == '' || (text(d.donor, 1, 128) && d.donor != d.author
+          && get(/databases/$(database)/documents/publicDirectory/$(d.donor)).data.kind == 'donor'));
+    }
+    match /bloodRequests/{id} {
+      allow get: if canReadRequest(resource.data) || (request.auth != null && assignedDonor(id));
+      allow list: if request.query.limit != null && request.query.limit <= 100
+        && canReadRequest(resource.data);
+      allow create: if request.auth != null && validRequest(request.resource.data);
+      allow update: if (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && ((owns(resource.data.author) && resource.data.status in ['open','accepted']
+            && request.resource.data.status == 'closed')
+          || (owns(resource.data.donor) && resource.data.status == 'open'
+            && resource.data.neededBy >= request.time && request.resource.data.status == 'accepted')))
+        || (owns(resource.data.author) && resource.data.status in ['open','accepted']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['neededBy'])
+          && request.resource.data.neededBy is timestamp
+          && request.resource.data.neededBy > resource.data.neededBy
+          && request.resource.data.neededBy > request.time
+          && request.resource.data.neededBy <= request.time + duration.value(32, 'd'))
+        || (owns(resource.data.author)
+          && validRequestConfirmation(id, resource.data, request.resource.data));
+      allow delete: if owns(resource.data.author);
+    }
+
+    function profile(uid) {
+      return get(/databases/$(database)/documents/privateProfiles/$(uid)).data;
+    }
+    function requestData(id) {
+      return get(/databases/$(database)/documents/bloodRequests/$(id)).data;
+    }
+    function offerData(id) {
+      return get(/databases/$(database)/documents/donationOffers/$(id)).data;
+    }
+    function assignedDonor(id) {
+      let offer = offerData(id + '_' + request.auth.uid);
+      return offer.donor == request.auth.uid && offer.requestId == id
+        && offer.status in ['accepted','confirmed'];
+    }
+    function offerAfter(id) {
+      return getAfter(/databases/$(database)/documents/donationOffers/$(id)).data;
+    }
+    function requestAfter(id) {
+      return getAfter(/databases/$(database)/documents/bloodRequests/$(id)).data;
+    }
+    function participants(o) {
+      return owns(o.author) || owns(o.donor);
+    }
+    function canContact(a, b) {
+      return !exists(/databases/$(database)/documents/memberBlocks/$(a)/members/$(b))
+        && !exists(/databases/$(database)/documents/memberBlocks/$(b)/members/$(a));
+    }
+    function validRequestConfirmation(id, before, after) {
+      let offer = offerAfter(after.lastConfirmation);
+      let total = before.get('confirmedUnits', 0) + offer.units;
+      return after.diff(before).affectedKeys().hasOnly(['status','confirmedUnits','lastConfirmation'])
+        && before.status in ['open','accepted'] && offer.requestId == id
+        && offer.author == before.author && offer.status == 'confirmed'
+        && offerData(after.lastConfirmation).status == 'accepted'
+        && offer.confirmedAt == request.time && total <= before.units
+        && after.confirmedUnits == total
+        && after.status == (total == before.units ? 'fulfilled' : before.status);
+    }
+    function validOffer(id, o) {
+      let r = requestAfter(o.requestId);
+      let donor = profile(o.donor);
+      return o.keys().hasOnly(['requestId','author','donor','donorName','requesterName',
+          'hospital','bloodGroup','component','status','createdAt'])
+        && owns(o.donor) && id == o.requestId + '_' + o.donor
+        && o.author == r.author && o.donor != o.author && canContact(o.author, o.donor)
+        && donor.role == 'donor' && (o.donorName == '' ||
+          (donor.get('showName', true) && o.donorName == donor.name))
+        && o.requesterName == r.get('requesterName', '') && o.hospital == r.hospital
+        && o.bloodGroup == r.bloodGroup && o.component == r.component && o.createdAt == request.time
+        && r.neededBy >= request.time
+        && ((r.donor == '' && r.status == 'open' && o.status == 'offered')
+          || (r.donor == o.donor && r.status == 'accepted' && o.status == 'accepted'));
+    }
+    function validOfferChange(id, before, after) {
+      let r = requestData(before.requestId);
+      return (before.status == 'offered' && after.diff(before).affectedKeys().hasOnly(['status'])
+        && ((owns(before.donor) && after.status == 'withdrawn')
+          || (owns(before.author) && (after.status == 'declined'
+            || (after.status == 'accepted' && r.status == 'open' && r.neededBy >= request.time
+              && canContact(before.author, before.donor))))))
+        || (owns(before.author) && before.status == 'accepted'
+          && r.status in ['open','accepted'] && after.diff(before).affectedKeys().hasOnly(['status','units','confirmedAt'])
+          && after.status == 'confirmed' && after.units is int && after.units >= 1
+          && after.confirmedAt == request.time && requestAfter(before.requestId).lastConfirmation == id
+          && requestAfter(before.requestId).confirmedUnits == r.get('confirmedUnits', 0) + after.units);
+    }
+    function readableChat(o) {
+      return participants(o) && o.status in ['accepted','confirmed']
+        && exists(/databases/$(database)/documents/bloodRequests/$(o.requestId));
+    }
+    function writableChat(o) {
+      let r = requestData(o.requestId);
+      return readableChat(o) && o.status == 'accepted' && r.status in ['open','accepted']
+        && r.neededBy >= request.time && canContact(o.author, o.donor)
+        && exists(/databases/$(database)/documents/privateProfiles/$(o.author))
+        && exists(/databases/$(database)/documents/privateProfiles/$(o.donor));
+    }
+    function messageAfter(offer, message) {
+      return getAfter(/databases/$(database)/documents/donationOffers/$(offer)/messages/$(message)).data;
+    }
+    function validChatUpdate(id, before, after) {
+      let keys = after.diff(before).affectedKeys();
+      let readField = owns(before.author) ? 'authorReadMessage' : 'donorReadMessage';
+      return (keys.hasOnly([readField]) && readableChat(before)
+          && text(after[readField], 1, 128)
+          && exists(/databases/$(database)/documents/donationOffers/$(id)/messages/$(after[readField])))
+        || (keys.hasOnly(['lastMessageId','lastMessageSender']) && writableChat(before)
+          && text(after.lastMessageId, 1, 128) && owns(after.lastMessageSender)
+          && messageAfter(id, after.lastMessageId).sender == after.lastMessageSender
+          && messageAfter(id, after.lastMessageId).sentAt == request.time);
+    }
+    match /donationOffers/{id} {
+      allow get: if participants(resource.data);
+      allow list: if request.query.limit != null && request.query.limit <= 100 && participants(resource.data);
+      allow create: if request.auth != null && validOffer(id, request.resource.data);
+      allow update: if request.auth != null && (validOfferChange(id, resource.data, request.resource.data)
+        || validChatUpdate(id, resource.data, request.resource.data));
+
+      match /messages/{message} {
+        allow get: if readableChat(offerData(id));
+        allow list: if request.query.limit != null && request.query.limit <= 50 && readableChat(offerData(id));
+        allow create: if request.auth != null && writableChat(offerData(id))
+          && request.resource.data.keys().hasOnly(['sender','text','sentAt'])
+          && owns(request.resource.data.sender) && text(request.resource.data.text, 1, 2000)
+          && request.resource.data.sentAt == request.time && offerAfter(id).lastMessageId == message
+          && offerAfter(id).lastMessageSender == request.auth.uid;
+      }
+    }
+    match /memberBlocks/{uid}/members/{peer} {
+      allow get, delete: if owns(uid);
+      allow create, update: if owns(uid) && peer != uid
+        && request.resource.data.keys().hasOnly(['createdAt'])
+        && request.resource.data.createdAt == request.time;
+    }
+    match /memberPreferences/{uid} {
+      allow get, delete: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.resource.data.keys().hasOnly(['alertGroup','radius','emergency','normal','paused'])
+        && request.resource.data.get('alertGroup', '') in ['','A+','A-','B+','B-','AB+','AB-','O+','O-']
+        && request.resource.data.get('emergency', true) is bool
+        && request.resource.data.get('normal', false) is bool
+        && request.resource.data.get('paused', false) is bool
+        && request.resource.data.get('radius', 25) in [10,25,50,100];
+    }
+    match /safetyReports/{id} {
+      allow create: if request.auth != null && owns(request.resource.data.reporter)
+        && request.resource.data.keys().hasOnly(['reporter','requestId','offerId','reason','createdAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.reason in ['Spam', 'Harassment', 'Misleading information', 'Other']
+        && (request.resource.data.offerId == ''
+          ? canReadRequest(requestData(request.resource.data.requestId))
+          : (participants(offerData(request.resource.data.offerId))
+            && offerData(request.resource.data.offerId).requestId == request.resource.data.requestId));
+    }
+  }
+}

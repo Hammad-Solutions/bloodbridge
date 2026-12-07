@@ -1,0 +1,40 @@
+name: bloodline
+description: Private blood donation profiles and a verified hospital and NGO directory.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  archive: ^4.7.1
+  cloud_firestore: ^7.2.0
+  firebase_auth: ^7.1.0
+  firebase_core: ^5.2.0
+  flutter:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  flutter_map_vector_tiles: ^2.12.0
+  geolocator: ^14.0.2
+  image_picker: 1.2.4
+  latlong2: ^0.9.1
+  material_ui: ^1.12.0
+  url_launcher: ^6.3.2
+  web: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/places/pakistan.tsv.gz
+    - assets/blood_banks/punjab.json
+    - assets/blood_banks/pakistan.json
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope.ttf
