@@ -2,7 +2,7 @@
 
 BloodBridge is a Flutter app for finding nearby blood donors, blood banks, hospitals and NGOs in Pakistan. Search by blood group, city or distance, post a blood or platelet request, and track offers through donation confirmation. The directory works on the web, and this repository includes the Android app source.
 
-**[Open the live app](https://bloodbridge-pk-7f43.web.app/)** · [Features](#features) · [Run locally](#run-locally) · [Data access and privacy](#data-access-and-privacy)
+**[Open the live app](https://bloodbridge-pk-7f43.web.app/)** · **[Download Android APK](https://github.com/Hammad-Solutions/bloodbridge/releases/download/v1.0.0/BloodBridge.apk)** · [Features](#features) · [Run locally](#run-locally) · [Data access and privacy](#data-access-and-privacy)
 
 ## Features
 
