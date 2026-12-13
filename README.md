@@ -73,3 +73,10 @@ Before accepting hospital data, the receiving hospital needs to confirm its data
 ## Feedback
 
 If BloodBridge is useful to you, star the repository so you can find it again. Follow [Hammad Solutions on GitHub](https://github.com/Hammad-Solutions) for future projects and updates. If you report a problem, include the platform, steps to reproduce it and what you expected to happen. Keep personal contact details, patient information and exact addresses out of public reports.
+
+## Licensing
+
+Original BloodBridge code and associated documentation are available under the
+[MIT License](LICENSE), subject to the [scope and third-party notices](LICENSING.md).
+The MIT grant does not cover bundled directory data, fonts, or other third-party
+material.
