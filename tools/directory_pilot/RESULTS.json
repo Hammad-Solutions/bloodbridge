@@ -1,0 +1,35 @@
+{
+  "fixture_cases": 30,
+  "synthetic_only": true,
+  "route_counts": {
+    "exact": 10,
+    "local_logistic": 10,
+    "abstain": 10
+  },
+  "draft_quality": {
+    "correct_changes": 15,
+    "missed_changes": 0,
+    "unsupported_suggestions": 0,
+    "expected_changes": 15
+  },
+  "machine_seconds": 0.05149242699917522,
+  "human_review_seconds": null,
+  "api_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "api_cost_usd": 0.0,
+  "fixture_sha256": "73411b22d1d659ceeb38a4613ffc3032ecddf644028fc9cedfa97e2e694d2f50",
+  "answer_key_sha256": "7519a98d6fcbb003c48df694da7421821fce137dd7c6096b0de26122a357e728",
+  "model": {
+    "name": "local_logistic",
+    "weights": [
+      -6.57883347632301,
+      2.5473172875416594,
+      3.0999373820874054,
+      3.4737173569942197,
+      1.560327312980186
+    ],
+    "threshold": 0.7,
+    "margin": 0.15
+  }
+}
