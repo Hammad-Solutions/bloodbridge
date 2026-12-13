@@ -1,0 +1,962 @@
+[
+  {
+    "id": "9d3882a1dc",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Alder Vale Blood Centre",
+      "locality": "Alder Vale",
+      "address": "1 Sample Street",
+      "facility_code": "FX-9d3882a1dc"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Alder Vale Blood Centre",
+        "locality": "Alder Vale",
+        "address": "21 Sample Lane",
+        "facility_code": "FX-9d3882a1dc",
+        "source_url": "https://registry.example/9d3882a1dc/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Alder Vale Blood Centre | Alder Vale | 21 Sample Lane | code: FX-9d3882a1dc."
+      },
+      {
+        "id": "b",
+        "name": "Alder Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/9d3882a1dc/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Alder Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "8d3cc0aa44",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Alder Vale Blood Centre",
+      "locality": "Alder Vale",
+      "address": "1 Sample Street",
+      "facility_code": "FX-8d3cc0aa44"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Alder Vale Blood Center",
+        "locality": "Alder Vale",
+        "address": "41 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/8d3cc0aa44/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Alder Vale Blood Center | Alder Vale | 41 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Alder Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/8d3cc0aa44/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Alder Vale Library | Other County | 99 Wrong Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "de2d03b381",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Alder Vale Blood Centre",
+      "locality": "Alder Vale",
+      "address": "1 Sample Street",
+      "facility_code": "FX-de2d03b381"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Alder Vale Blood Center",
+        "locality": "Alder Vale",
+        "address": "41 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/de2d03b381/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Alder Vale Blood Center | Alder Vale | 41 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Alder Vale Blood Center",
+        "locality": "Alder Vale",
+        "address": "42 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/de2d03b381/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Alder Vale Blood Center | Alder Vale | 42 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "532ace8b1b",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Birch Vale Blood Centre",
+      "locality": "Birch Vale",
+      "address": "2 Sample Street",
+      "facility_code": "FX-532ace8b1b"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Birch Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/532ace8b1b/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Birch Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      },
+      {
+        "id": "a",
+        "name": "Birch Vale Blood Centre",
+        "locality": "Birch Vale",
+        "address": "2 Sample Street",
+        "facility_code": "FX-532ace8b1b",
+        "source_url": "https://registry.example/532ace8b1b/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Birch Vale Blood Centre | Birch Vale | 2 Sample Street | code: FX-532ace8b1b."
+      }
+    ]
+  },
+  {
+    "id": "9d2b8c2d71",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Birch Vale Blood Centre",
+      "locality": "Birch Vale",
+      "address": "2 Sample Street",
+      "facility_code": "FX-9d2b8c2d71"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Birch Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/9d2b8c2d71/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Birch Vale Library | Other County | 99 Wrong Lane | code: not published."
+      },
+      {
+        "id": "a",
+        "name": "Birch Vale Blood Ctr",
+        "locality": "Birch Vale",
+        "address": "42 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/9d2b8c2d71/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Birch Vale Blood Ctr | Birch Vale | 42 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "1cffa6e410",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Birch Vale Blood Centre",
+      "locality": "Birch Vale",
+      "address": "2 Sample Street",
+      "facility_code": "FX-1cffa6e410"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Highland Library",
+        "locality": "Other Province",
+        "address": "42 Fixture Lane",
+        "facility_code": "DIFFERENT",
+        "source_url": "https://registry.example/1cffa6e410/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Highland Library | Other Province | 42 Fixture Lane | code: DIFFERENT."
+      },
+      {
+        "id": "a",
+        "name": "Lakeshore Clinic",
+        "locality": "Other County",
+        "address": "41 Fixture Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/1cffa6e410/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Lakeshore Clinic | Other County | 41 Fixture Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "75cddcde37",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Clover Vale Blood Centre",
+      "locality": "Clover Vale",
+      "address": "3 Sample Street",
+      "facility_code": "FX-75cddcde37"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Clover Vale Blood Centre",
+        "locality": "Clover Vale",
+        "address": "23 Sample Lane",
+        "facility_code": "FX-75cddcde37",
+        "source_url": "https://registry.example/75cddcde37/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Clover Vale Blood Centre | Clover Vale | 23 Sample Lane | code: FX-75cddcde37."
+      },
+      {
+        "id": "b",
+        "name": "Clover Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/75cddcde37/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Clover Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "520c5051a9",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Clover Vale Blood Centre",
+      "locality": "Clover Vale",
+      "address": "3 Sample Street",
+      "facility_code": "FX-520c5051a9"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Clover Vale Blood Centre Annex",
+        "locality": "Clover Vale",
+        "address": "43 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/520c5051a9/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Clover Vale Blood Centre Annex | Clover Vale | 43 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Clover Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/520c5051a9/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Clover Vale Library | Other County | 99 Wrong Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "a127f213ed",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Clover Vale Blood Centre",
+      "locality": "Clover Vale",
+      "address": "3 Sample Street",
+      "facility_code": "FX-a127f213ed"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Clover Vale Blood Center",
+        "locality": "Clover Vale",
+        "address": "41 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/a127f213ed/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Clover Vale Blood Center | Clover Vale | 41 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Clover Vale Blood Center",
+        "locality": "Clover Vale",
+        "address": "42 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/a127f213ed/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Clover Vale Blood Center | Clover Vale | 42 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "5766bd598f",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Dune Vale Blood Centre",
+      "locality": "Dune Vale",
+      "address": "4 Sample Street",
+      "facility_code": "FX-5766bd598f"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Dune Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/5766bd598f/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Dune Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      },
+      {
+        "id": "a",
+        "name": "Dune Vale Blood Centre",
+        "locality": "Dune Vale",
+        "address": "4 Sample Street",
+        "facility_code": "FX-5766bd598f",
+        "source_url": "https://registry.example/5766bd598f/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Dune Vale Blood Centre | Dune Vale | 4 Sample Street | code: FX-5766bd598f."
+      }
+    ]
+  },
+  {
+    "id": "85ce7e5d1f",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Dune Vale Blood Centre",
+      "locality": "Dune Vale",
+      "address": "4 Sample Street",
+      "facility_code": "FX-85ce7e5d1f"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Dune Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/85ce7e5d1f/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Dune Vale Library | Other County | 99 Wrong Lane | code: not published."
+      },
+      {
+        "id": "a",
+        "name": "Dune Vale Blood Services Centre",
+        "locality": "Dune Vale",
+        "address": "44 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/85ce7e5d1f/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Dune Vale Blood Services Centre | Dune Vale | 44 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "8d25d02a94",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Dune Vale Blood Centre",
+      "locality": "Dune Vale",
+      "address": "4 Sample Street",
+      "facility_code": "FX-8d25d02a94"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Highland Library",
+        "locality": "Other Province",
+        "address": "42 Fixture Lane",
+        "facility_code": "DIFFERENT",
+        "source_url": "https://registry.example/8d25d02a94/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Highland Library | Other Province | 42 Fixture Lane | code: DIFFERENT."
+      },
+      {
+        "id": "a",
+        "name": "Lakeshore Clinic",
+        "locality": "Other County",
+        "address": "41 Fixture Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/8d25d02a94/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Lakeshore Clinic | Other County | 41 Fixture Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "aa96befa94",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Elm Vale Blood Centre",
+      "locality": "Elm Vale",
+      "address": "5 Sample Street",
+      "facility_code": "FX-aa96befa94"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Elm Vale Blood Centre",
+        "locality": "Elm Vale",
+        "address": "25 Sample Lane",
+        "facility_code": "FX-aa96befa94",
+        "source_url": "https://registry.example/aa96befa94/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Elm Vale Blood Centre | Elm Vale | 25 Sample Lane | code: FX-aa96befa94."
+      },
+      {
+        "id": "b",
+        "name": "Elm Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/aa96befa94/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Elm Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "d7ad73a65d",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Elm Vale Blood Centre",
+      "locality": "Elm Vale",
+      "address": "5 Sample Street",
+      "facility_code": "FX-d7ad73a65d"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Elm Vale Blood Centre North",
+        "locality": "Elm Vale",
+        "address": "45 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/d7ad73a65d/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Elm Vale Blood Centre North | Elm Vale | 45 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Elm Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/d7ad73a65d/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Elm Vale Library | Other County | 99 Wrong Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "5cf2794b41",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Elm Vale Blood Centre",
+      "locality": "Elm Vale",
+      "address": "5 Sample Street",
+      "facility_code": "FX-5cf2794b41"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Elm Vale Blood Center",
+        "locality": "Elm Vale",
+        "address": "41 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/5cf2794b41/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Elm Vale Blood Center | Elm Vale | 41 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Elm Vale Blood Center",
+        "locality": "Elm Vale",
+        "address": "42 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/5cf2794b41/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Elm Vale Blood Center | Elm Vale | 42 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "8eaf4acc47",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Fern Vale Blood Centre",
+      "locality": "Fern Vale",
+      "address": "6 Sample Street",
+      "facility_code": "FX-8eaf4acc47"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Fern Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/8eaf4acc47/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Fern Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      },
+      {
+        "id": "a",
+        "name": "Fern Vale Blood Centre",
+        "locality": "Fern Vale",
+        "address": "6 Sample Street",
+        "facility_code": "FX-8eaf4acc47",
+        "source_url": "https://registry.example/8eaf4acc47/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Fern Vale Blood Centre | Fern Vale | 6 Sample Street | code: FX-8eaf4acc47."
+      }
+    ]
+  },
+  {
+    "id": "c5424b2dd0",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Fern Vale Blood Centre",
+      "locality": "Fern Vale",
+      "address": "6 Sample Street",
+      "facility_code": "FX-c5424b2dd0"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Fern Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/c5424b2dd0/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Fern Vale Library | Other County | 99 Wrong Lane | code: not published."
+      },
+      {
+        "id": "a",
+        "name": "Fern Vale Blood Center",
+        "locality": "Fern Vale",
+        "address": "46 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/c5424b2dd0/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Fern Vale Blood Center | Fern Vale | 46 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "a7351279d6",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Fern Vale Blood Centre",
+      "locality": "Fern Vale",
+      "address": "6 Sample Street",
+      "facility_code": "FX-a7351279d6"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Highland Library",
+        "locality": "Other Province",
+        "address": "42 Fixture Lane",
+        "facility_code": "DIFFERENT",
+        "source_url": "https://registry.example/a7351279d6/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Highland Library | Other Province | 42 Fixture Lane | code: DIFFERENT."
+      },
+      {
+        "id": "a",
+        "name": "Lakeshore Clinic",
+        "locality": "Other County",
+        "address": "41 Fixture Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/a7351279d6/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Lakeshore Clinic | Other County | 41 Fixture Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "9a61dc69cd",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Grove Vale Blood Centre",
+      "locality": "Grove Vale",
+      "address": "7 Sample Street",
+      "facility_code": "FX-9a61dc69cd"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Grove Vale Blood Centre",
+        "locality": "Grove Vale",
+        "address": "27 Sample Lane",
+        "facility_code": "FX-9a61dc69cd",
+        "source_url": "https://registry.example/9a61dc69cd/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Grove Vale Blood Centre | Grove Vale | 27 Sample Lane | code: FX-9a61dc69cd."
+      },
+      {
+        "id": "b",
+        "name": "Grove Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/9a61dc69cd/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Grove Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "36b32feb56",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Grove Vale Blood Centre",
+      "locality": "Grove Vale",
+      "address": "7 Sample Street",
+      "facility_code": "FX-36b32feb56"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Grove Vale Blood Ctr",
+        "locality": "Grove Vale",
+        "address": "47 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/36b32feb56/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Grove Vale Blood Ctr | Grove Vale | 47 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Grove Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/36b32feb56/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Grove Vale Library | Other County | 99 Wrong Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "22a9d90fcf",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Grove Vale Blood Centre",
+      "locality": "Grove Vale",
+      "address": "7 Sample Street",
+      "facility_code": "FX-22a9d90fcf"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Grove Vale Blood Center",
+        "locality": "Grove Vale",
+        "address": "41 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/22a9d90fcf/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Grove Vale Blood Center | Grove Vale | 41 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Grove Vale Blood Center",
+        "locality": "Grove Vale",
+        "address": "42 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/22a9d90fcf/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Grove Vale Blood Center | Grove Vale | 42 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "86dce6944c",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Hazel Vale Blood Centre",
+      "locality": "Hazel Vale",
+      "address": "8 Sample Street",
+      "facility_code": "FX-86dce6944c"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Hazel Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/86dce6944c/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Hazel Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      },
+      {
+        "id": "a",
+        "name": "Hazel Vale Blood Centre",
+        "locality": "Hazel Vale",
+        "address": "8 Sample Street",
+        "facility_code": "FX-86dce6944c",
+        "source_url": "https://registry.example/86dce6944c/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Hazel Vale Blood Centre | Hazel Vale | 8 Sample Street | code: FX-86dce6944c."
+      }
+    ]
+  },
+  {
+    "id": "450788ca1d",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Hazel Vale Blood Centre",
+      "locality": "Hazel Vale",
+      "address": "8 Sample Street",
+      "facility_code": "FX-450788ca1d"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Hazel Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/450788ca1d/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Hazel Vale Library | Other County | 99 Wrong Lane | code: not published."
+      },
+      {
+        "id": "a",
+        "name": "Hazel Vale Blood Centre Annex",
+        "locality": "Hazel Vale",
+        "address": "48 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/450788ca1d/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Hazel Vale Blood Centre Annex | Hazel Vale | 48 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "182d4ebdd1",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Hazel Vale Blood Centre",
+      "locality": "Hazel Vale",
+      "address": "8 Sample Street",
+      "facility_code": "FX-182d4ebdd1"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Highland Library",
+        "locality": "Other Province",
+        "address": "42 Fixture Lane",
+        "facility_code": "DIFFERENT",
+        "source_url": "https://registry.example/182d4ebdd1/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Highland Library | Other Province | 42 Fixture Lane | code: DIFFERENT."
+      },
+      {
+        "id": "a",
+        "name": "Lakeshore Clinic",
+        "locality": "Other County",
+        "address": "41 Fixture Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/182d4ebdd1/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Lakeshore Clinic | Other County | 41 Fixture Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "ca3977d26c",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Iris Vale Blood Centre",
+      "locality": "Iris Vale",
+      "address": "9 Sample Street",
+      "facility_code": "FX-ca3977d26c"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Iris Vale Blood Centre",
+        "locality": "Iris Vale",
+        "address": "29 Sample Lane",
+        "facility_code": "FX-ca3977d26c",
+        "source_url": "https://registry.example/ca3977d26c/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Iris Vale Blood Centre | Iris Vale | 29 Sample Lane | code: FX-ca3977d26c."
+      },
+      {
+        "id": "b",
+        "name": "Iris Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/ca3977d26c/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Iris Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      }
+    ]
+  },
+  {
+    "id": "da99949bea",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Iris Vale Blood Centre",
+      "locality": "Iris Vale",
+      "address": "9 Sample Street",
+      "facility_code": "FX-da99949bea"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Iris Vale Blood Services Centre",
+        "locality": "Iris Vale",
+        "address": "49 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/da99949bea/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Iris Vale Blood Services Centre | Iris Vale | 49 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Iris Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/da99949bea/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Iris Vale Library | Other County | 99 Wrong Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "987e1a9dec",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Iris Vale Blood Centre",
+      "locality": "Iris Vale",
+      "address": "9 Sample Street",
+      "facility_code": "FX-987e1a9dec"
+    },
+    "candidates": [
+      {
+        "id": "a",
+        "name": "Iris Vale Blood Center",
+        "locality": "Iris Vale",
+        "address": "41 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/987e1a9dec/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Iris Vale Blood Center | Iris Vale | 41 Fixture Lane | code: not published."
+      },
+      {
+        "id": "b",
+        "name": "Iris Vale Blood Center",
+        "locality": "Iris Vale",
+        "address": "42 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/987e1a9dec/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Iris Vale Blood Center | Iris Vale | 42 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "5d9d24557e",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Juniper Vale Blood Centre",
+      "locality": "Juniper Vale",
+      "address": "10 Sample Street",
+      "facility_code": "FX-5d9d24557e"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Juniper Vale Blood Centre",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/5d9d24557e/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Juniper Vale Blood Centre | Other County | 99 Wrong Lane | code: OTHER."
+      },
+      {
+        "id": "a",
+        "name": "Juniper Vale Blood Centre",
+        "locality": "Juniper Vale",
+        "address": "10 Sample Street",
+        "facility_code": "FX-5d9d24557e",
+        "source_url": "https://registry.example/5d9d24557e/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Juniper Vale Blood Centre | Juniper Vale | 10 Sample Street | code: FX-5d9d24557e."
+      }
+    ]
+  },
+  {
+    "id": "c5ce3924b3",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Juniper Vale Blood Centre",
+      "locality": "Juniper Vale",
+      "address": "10 Sample Street",
+      "facility_code": "FX-c5ce3924b3"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Juniper Vale Library",
+        "locality": "Other County",
+        "address": "99 Wrong Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/c5ce3924b3/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Juniper Vale Library | Other County | 99 Wrong Lane | code: not published."
+      },
+      {
+        "id": "a",
+        "name": "Juniper Vale Blood Centre North",
+        "locality": "Juniper Vale",
+        "address": "50 Fixture Lane",
+        "facility_code": "",
+        "source_url": "https://registry.example/c5ce3924b3/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Juniper Vale Blood Centre North | Juniper Vale | 50 Fixture Lane | code: not published."
+      }
+    ]
+  },
+  {
+    "id": "8271ae4b29",
+    "data_kind": "synthetic",
+    "old": {
+      "name": "Juniper Vale Blood Centre",
+      "locality": "Juniper Vale",
+      "address": "10 Sample Street",
+      "facility_code": "FX-8271ae4b29"
+    },
+    "candidates": [
+      {
+        "id": "b",
+        "name": "Highland Library",
+        "locality": "Other Province",
+        "address": "42 Fixture Lane",
+        "facility_code": "DIFFERENT",
+        "source_url": "https://registry.example/8271ae4b29/b",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Highland Library | Other Province | 42 Fixture Lane | code: DIFFERENT."
+      },
+      {
+        "id": "a",
+        "name": "Lakeshore Clinic",
+        "locality": "Other County",
+        "address": "41 Fixture Lane",
+        "facility_code": "OTHER",
+        "source_url": "https://registry.example/8271ae4b29/a",
+        "evidence_date": "2026-12-01",
+        "evidence": "Fictional listing: Lakeshore Clinic | Other County | 41 Fixture Lane | code: OTHER."
+      }
+    ]
+  }
+]
